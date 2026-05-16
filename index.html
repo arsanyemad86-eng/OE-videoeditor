@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oliver | Professional Video Editor</title>
+    <link rel="icon" href="Untitled-1.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: #8a00ff;
+    --primary-dark: #6600cc;
+    --accent: #ffcc00;
+    --dark: #000000;
+    --dark-secondary: #0d0d0d;
+    --dark-tertiary: #141414;
+    --light: #ffffff;
+    --gray: #888888;
+    --gray-light: #cccccc;
+    --gradient: linear-gradient(135deg, #8a00ff 0%, #b44dff 100%);
+    --gradient-accent: linear-gradient(135deg, #ffcc00 0%, #ffdd55 100%);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    --transition: all 0.3s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background-color: var(--dark);
+    color: var(--light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.90)), url("WhatsApp\ Image\ 2026-03-14\ at\ 10.26.17\ AM.jpeg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px) brightness(0.50);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+section[id], footer[id] {
+    scroll-margin-top: 80px;
+}
+
+/* Nav */
+.navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 50px; z-index: 1000; transition: var(--transition);
+}
+.logo-container{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.navbar img{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid var(--primary);
+}
+.navbar.scrolled {
+    background: rgba(0,0,0,0.95); backdrop-filter: blur(11px);
+    padding: 15px 50px; box-shadow: 0 2px 20px rgba(138,0,255,0.2);
+    border-bottom: 1px solid rgba(138,0,255,0.15);
+}
+.logo { font-size: 2rem; font-weight: 700; color: var(--light); letter-spacing: -1px; }
+.logo .dot { color: var(--accent); }
+.nav-links { display: flex; list-style: none; gap: 40px; }
+.nav-links a {
+    color: var(--gray-light); text-decoration: none; font-weight: 500;
+    font-size: 0.95rem; position: relative; transition: var(--transition);
+}
+.nav-links a::after {
+    content: ""; position: absolute; bottom: -5px; left: 0;
+    width: 0; height: 2px; background: var(--accent); transition: var(--transition);
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: var(--accent); }
+.hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 8px; margin: -8px;
+    background: none; border: none;
+    border-radius: 6px;
+    -webkit-tap-highlight-color: transparent;
+}
+.hamburger span { width: 25px; height: 2px; background: var(--light); transition: var(--transition); display: block; }
+
+/* Mobile backdrop overlay */
+.nav-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.nav-backdrop.active { opacity: 1; pointer-events: auto; }
+
+/* Hero */
+.hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 100px 20px; position: relative;
+}
+.hero-content { max-width: 800px; animation: fadeInUp 1s ease; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.subtitle {
+    font-size: 1rem; text-transform: uppercase; letter-spacing: 4px;
+    color: var(--accent); margin-bottom: 20px; font-weight: 600;
+}
+.hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px; }
+.hero h1 .highlight {
+    background: var(--gradient); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text;
+}
+.description {
+    font-size: 1.2rem; color: var(--gray-light); margin-bottom: 40px;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn {
+    padding: 15px 35px; border-radius: 50px; text-decoration: none;
+    font-weight: 600; font-size: 1rem; transition: var(--transition);
+    display: inline-block; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--gradient); color: var(--light); box-shadow: 0 5px 25px rgba(138,0,255,0.4); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(138,0,255,0.55); }
+.btn-secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn-secondary:hover { background: var(--accent); color: var(--dark); }
+.scroll-indicator {
+    position: absolute; bottom: 40px; display: flex; flex-direction: column;
+    align-items: center; gap: 10px; color: var(--gray); font-size: 0.85rem;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%,20%,50%,80%,100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Sections */
+section { padding: 100px 0; }
+.section-title { font-size: 3rem; font-weight: 700; text-align: center; margin-bottom: 15px; letter-spacing: -1px; }
+.section-subtitle { text-align: center; color: var(--gray-light); font-size: 1.1rem; margin-bottom: 60px; }
+
+/* About */
+.about{ background: var(--dark-secondary);}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 160px;
+    align-items: center;
+}
+.about-text h3 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    color: var(--light);
+}
+
+.about-text h3 span {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.about-text p {
+    color: var(--gray-light);
+    margin-bottom: 18px;
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 30px 0 32px;
+    border: 1px solid rgba(138,0,255,0.2);
+}
+
+.about-stat {
+    background: var(--dark-tertiary);
+    padding: 20px 16px;
+    text-align: center;
+}
+
+.about-stat-number {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.about-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gray);
+}
+
+.skills-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+    margin-bottom: 12px;
+}
+
+.skills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.skill-tag {
+    padding: 7px 14px;
+    background: rgba(138,0,255,0.08);
+    border: 1px solid rgba(138,0,255,0.2);
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gray-light);
+    transition: var(--transition);
+    letter-spacing: 0.2px;
+}
+
+.skill-tag:hover {
+    background: rgba(138,0,255,0.2);
+    border-color: rgba(138,0,255,0.5);
+    color: #b44dff;
+}
+
+.about-image { position: relative; }
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: block;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(138,0,255,0.2);
+}
+
+.about-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.5) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Portfolio */
+.portfolio { background: var(--dark); }
+.video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.video-card {
+    background: #0d0d0d; border-radius: 16px; overflow: hidden;
+    transition: var(--transition); cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06); position: relative;
+}
+.video-card:hover {
+    border-color: rgba(138,0,255,0.45);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(138,0,255,0.18);
+    transform: translateY(-4px);
+}
+.video-thumbnail {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    /* Padding-bottom fallback for browsers without aspect-ratio support */
+    padding-bottom: 56.25%;
+    height: 0;
+}
+@supports (aspect-ratio: 1) {
+    .video-thumbnail {
+        padding-bottom: 0;
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+}
+.video-thumbnail img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.5s ease;
+}
+.video-card:hover .video-thumbnail img { transform: scale(1.05); }
+.video-play-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.15); transition: var(--transition);
+}
+.video-card:hover .video-play-overlay { background: rgba(0,0,0,0.3); }
+.video-play-btn {
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.82);
+    border-radius: 14px;
+    width: 80px; height: 54px;
+    transition: var(--transition);
+    border: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+.video-play-btn i {
+    font-size: 1.5rem;
+    color: white;
+    padding-left: 3px;
+}
+.video-card:hover .video-play-btn {
+    background: rgba(0,0,0,0.95);
+    transform: scale(1.08);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+.video-info {
+    padding: 16px 20px 18px; display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+.video-info-text { flex: 1; min-width: 0; }
+.video-info h3 {
+    font-size: 0.96rem; margin-bottom: 7px; font-weight: 600;
+    color: var(--light); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.video-category-badge {
+    display: inline-block; padding: 3px 9px;
+    background: rgba(255,204,0,0.1); border: 1px solid rgba(255,204,0,0.3);
+    border-radius: 5px; font-size: 0.7rem; font-weight: 700;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px;
+}
+.video-card-number {
+    font-size: 1.8rem; font-weight: 800; color: rgba(255,255,255,0.04);
+    line-height: 1; flex-shrink: 0; font-variant-numeric: tabular-nums; user-select: none;
+}
+
+/* Shorts */
+.shorts-section { background: var(--dark-secondary); }
+
+.shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.short-card {
+    background: #0d0d0d;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+}
+
+.short-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(138,0,255,0.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(138,0,255,0.15);
+}
+
+.short-thumbnail {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    display: block;
+    /* Padding-bottom fallback for browsers without aspect-ratio support */
+    padding-bottom: 177.78%;
+    height: 0;
+}
+@supports (aspect-ratio: 1) {
+    .short-thumbnail {
+        padding-bottom: 0;
+        height: auto;
+        aspect-ratio: 9/16;
+    }
+}
+
+.short-thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.short-card:hover .short-thumbnail img { transform: scale(1.05); }
+
+.short-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.15);
+    transition: var(--transition);
+}
+
+.short-card:hover .short-play-overlay { background: rgba(0,0,0,0.3); }
+
+.short-play-btn {
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.82);
+    border-radius: 14px;
+    width: 68px; height: 46px;
+    transition: var(--transition);
+    border: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+.short-play-btn i {
+    font-size: 1.2rem;
+    color: white;
+    padding-left: 3px;
+}
+.short-card:hover .short-play-btn {
+    background: rgba(0,0,0,0.95);
+    transform: scale(1.08);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.short-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(138,0,255,0.88);
+    backdrop-filter: blur(6px);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.short-info {
+    padding: 13px 15px 15px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.short-info-text { flex: 1; min-width: 0; }
+
+.short-info span {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.short-category-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(255,204,0,0.1);
+    border: 1px solid rgba(255,204,0,0.28);
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.short-card-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* Contact */
+.contact { background: var(--dark); }
+.contact-item {
+    display: flex; align-items: flex-start; gap: 20px; padding: 25px;
+    background: var(--dark-secondary); border-radius: 15px; transition: var(--transition);
+    border: 1px solid rgba(138,0,255,0.1);
+}
+.contact-item:hover { transform: translateX(10px); background: var(--dark-tertiary); border-color: rgba(138,0,255,0.3); }
+
+/* Footer */
+footer { background: var(--dark-secondary); padding: 50px 0; text-align: center; border-top: 1px solid rgba(138,0,255,0.15); }
+.footer-content { display: flex; flex-direction: column; align-items: center; gap: 25px; }
+.footer-logo { font-size: 1.8rem; font-weight: 700; }
+.footer-logo .dot { color: var(--accent); }
+.social-links { display: flex; gap: 20px; }
+.social-links a {
+    width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+    background: var(--dark-tertiary); border-radius: 50%; color: var(--light);
+    font-size: 1.1rem; transition: var(--transition); text-decoration: none;
+    border: 1px solid rgba(138,0,255,0.2);
+}
+.social-links a:hover { background: var(--primary); border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 8px 20px rgba(138,0,255,0.4); }
+.copyright { color: var(--gray); font-size: 0.9rem; }
+
+.video-card, .short-card, .contact-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+/* Two-class selectors have higher specificity — take over for hover after entrance */
+.video-card.visible, .short-card.visible, .contact-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 3.5rem; }
+    .about-content { grid-template-columns: 1fr; gap: 50px; }
+    .about-image { order: -1; }
+    .about-badge { left: 10px; }
+}
+@media (max-width: 768px) {
+    .navbar { padding: 15px 20px;background-color: rgba(0,0,0,.95);backdrop-filter:blur(10px); }
+    .hero { padding-top: 60px; }
+    .nav-links {
+        position: fixed; top: 0; right: -100%; width: min(75%, 320px); height: 100vh;
+        background: var(--dark-secondary); flex-direction: column;
+        justify-content: center; align-items: center; gap: 32px;
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 1px solid rgba(138,0,255,0.15);
+        z-index: 1000;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    .nav-links a { font-size: 1.1rem; padding: 8px 0; }
+    .nav-links.active { right: 0; }
+    .nav-backdrop { display: block; }
+    .hamburger { display: flex; z-index: 1001; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .hero h1 { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
+    .video-grid { grid-template-columns: 1fr; }
+    .about-stats { width: 100%; grid-template-columns: repeat(2, 1fr); }
+    .about-stat { min-width: 0; }
+    .about-text h3 { font-size: 1.5rem; }
+}
+@media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .description { font-size: 1rem; }
+    .hero-buttons { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+    .shorts-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+}
+    </style>
+</head>
+<body>
+
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="logo-container">
+        <img src="WhatsApp Image 2026-03-14 at 10.26.36 AM.jpeg" alt="Oliver Emad logo">
+        <div class="logo">OE_videoeditor<span class="dot">.</span></div>
+    </div>
+    <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="#home" class="active" role="menuitem">Home</a></li>
+        <li role="none"><a href="#about" role="menuitem">About</a></li>
+        <li role="none"><a href="#videos" role="menuitem">Video</a></li>
+        <li role="none"><a href="#shorts" role="menuitem">Shorts</a></li>
+        <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="subtitle">VIDEO EDITOR FOR YOUTUBE CREATORS</p>
+        <h1>Turning YouTube<br>Videos Into <span class="highlight">Cinematic </span> Content </h1>
+        <p class="description">
+            Editing long-form & short-form content.
+        </p>
+        <div class="hero-buttons">
+            <a href="#videos" class="btn btn-primary">View Portfolio</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <span>Scroll to explore</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+
+            <div class="about-text">
+                <h3>Cinematic Video Editor.<br><span>Editing Videos That Keep Attention.</span></h3>
+                <p>
+                    I'm Oliver Emad, a video editor specializing in cinematic YouTube content, motion graphics, and high-retention storytelling. Since 2021,
+                    I've worked with multiple creators across different content styles.
+                </p>
+                <p>
+                    From documentaries and sports edits to branded content and Shorts, I focus on clean pacing, cinematic visuals, and polished motion design that keeps viewers engaged.
+                </p>
+
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <div class="about-stat-number">4+</div>
+                        <div class="about-stat-label">Years Active</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-number">150+</div>
+                        <div class="about-stat-label">Projects Done</div>
+                    </div>
+                </div>
+
+                <div class="skills-label">Tools</div>
+                <div class="skills">
+                    <span class="skill-tag">Adobe Premiere Pro</span>
+                    <span class="skill-tag">After Effects</span>
+                    <span class="skill-tag">DaVinci Resolve</span>
+                    <span class="skill-tag">Illustrator</span>
+                    <span class="skill-tag">Photoshop</span>
+                </div>
+            </div>
+
+            <div class="about-image">
+                <img src="Screenshot 2026-04-12 010914.png" alt="Oliver - Video Editor">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio -->
+<section id="videos" class="portfolio">
+    <div class="container">
+        <h2 class="section-title">Portfolio</h2>
+        <p class="section-subtitle">Featured Video Projects</p>
+        <div class="video-grid">
+
+            <div class="video-card">
+                <div class="video-thumbnail" onclick="playInline(this, '3nI3QoVP1bY')">
+                    <img src="https://img.youtube.com/vi/3nI3QoVP1bY/maxresdefault.jpg" alt="Video Title">
+                    <div class="video-play-overlay">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                <span class="short-badge">Video</span>
+                </div>
+                <div class="video-info">
+                <div class="video-info-text">
+                    <h3>Casio: The Watch Designed to Last Forever</h3>
+                    <span class="video-category-badge">Documentary</span>
+                </div>
+                <span class="video-card-number">01</span>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" onclick="playInline(this, 'Dr8kPQpxpx4')">
+                    <img src="https://img.youtube.com/vi/Dr8kPQpxpx4/maxresdefault.jpg" alt="Leonardo da Vinci">
+                    <div class="video-play-overlay">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Video</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-info-text">
+                        <h3>Leonardo da Vinci</h3>
+                        <span class="video-category-badge">Biographical</span>
+                    </div>
+                    <span class="video-card-number">02</span>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" onclick="playInline(this, 'H73VLLDmPPA')">
+                    <img src="https://img.youtube.com/vi/H73VLLDmPPA/maxresdefault.jpg" alt="Argentina's Unsung Hero">
+                    <div class="video-play-overlay">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Video</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-info-text">
+                        <h3>Argentina's Unsung Hero</h3>
+                        <span class="video-category-badge">Sports Doc</span>
+                    </div>
+                    <span class="video-card-number">03</span>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" onclick="playInline(this, 'qxWnQrkwgVE')">
+                    <img src="https://img.youtube.com/vi/qxWnQrkwgVE/maxresdefault.jpg" alt="Video Thumbnail">
+                    <div class="video-play-overlay">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Video</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-info-text">
+                        <h3>Chocolate: The Taste Designed To Be Addictive</h3>
+                        <span class="video-category-badge">Documentary</span>
+                    </div>
+                    <span class="video-card-number">04</span>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" onclick="playInline(this, 'AcIHRxtDefE')">
+                    <img src="https://img.youtube.com/vi/AcIHRxtDefE/maxresdefault.jpg" alt="2025 Catan World Championship">
+                    <div class="video-play-overlay">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Video</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-info-text">
+                        <h3>2025 Catan World Championship</h3>
+                        <span class="video-category-badge">Analysis</span>
+                    </div>
+                    <span class="video-card-number">05</span>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" onclick="playInline(this, '2tugdSRQC8s')">
+                    <img src="https://img.youtube.com/vi/2tugdSRQC8s/maxresdefault.jpg" alt="Tampa Bay's Secret Weapon">
+                    <div class="video-play-overlay">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Video</span>
+                </div>
+                <div class="video-info">
+                    <div class="video-info-text">
+                        <h3>Tampa Bay's Secret Weapon</h3>
+                        <span class="video-category-badge">Sports Analysis</span>
+                    </div>
+                    <span class="video-card-number">06</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Shorts -->
+<section id="shorts" class="shorts-section">
+    <div class="container">
+        <h2 class="section-title">Shorts</h2>
+        <p class="section-subtitle">Quick &amp; Engaging Content</p>
+        <div class="shorts-grid">
+
+            <div class="short-card">
+                <div class="short-thumbnail" onclick="playInline(this, 'Dpbe5aOLNkg')">
+                    <img src="https://img.youtube.com/vi/Dpbe5aOLNkg/maxresdefault.jpg" alt="Inovent">
+                    <div class="short-play-overlay">
+                        <div class="short-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Short</span>
+                </div>
+                <div class="short-info">
+                    <div class="short-info-text">
+                        <span>Inovent</span>
+                        <span class="short-category-badge">Commercial</span>
+                    </div>
+                    <span class="short-card-number">01</span>
+                </div>
+            </div>
+
+            <div class="short-card">
+                <div class="short-thumbnail" onclick="playInline(this, 'kmjwWbkCbeY')">
+                    <img src="https://img.youtube.com/vi/kmjwWbkCbeY/maxresdefault.jpg" alt="Jungle Squad">
+                    <div class="short-play-overlay">
+                        <div class="short-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Short</span>
+                </div>
+                <div class="short-info">
+                    <div class="short-info-text">
+                        <span>Jungle Squad</span>
+                        <span class="short-category-badge">Gaming</span>
+                    </div>
+                    <span class="short-card-number">02</span>
+                </div>
+            </div>
+
+            <div class="short-card">
+                <div class="short-thumbnail" onclick="playInline(this, 'LfA4T08_YY0')">
+                    <img src="https://img.youtube.com/vi/LfA4T08_YY0/maxresdefault.jpg" alt="Marketing">
+                    <div class="short-play-overlay">
+                        <div class="short-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Short</span>
+                </div>
+                <div class="short-info">
+                    <div class="short-info-text">
+                        <span>Marketing</span>
+                        <span class="short-category-badge">Promo</span>
+                    </div>
+                    <span class="short-card-number">03</span>
+                </div>
+            </div>
+
+            <div class="short-card">
+                <div class="short-thumbnail" onclick="playInline(this, 'ENRwGp8VfIE')">
+                    <img src="https://img.youtube.com/vi/ENRwGp8VfIE/maxresdefault.jpg" alt="Your Youth Has Returned">
+                    <div class="short-play-overlay">
+                        <div class="short-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <span class="short-badge">Short</span>
+                </div>
+                <div class="short-info">
+                    <div class="short-info-text">
+                        <span>Your Youth Has Returned</span>
+                        <span class="short-category-badge">Cinematic</span>
+                    </div>
+                    <span class="short-card-number">04</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer / Contact -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">OE_videoeditor<span class="dot">.</span></div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/oe_oliveremad/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/201552357378" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 Oliver. All rights reserved. <br> Designed & Developed by Arsany Emad.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    /* ── Inline video player ── */
+    function playInline(thumbnail, videoId) {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1&playsinline=1`;
+        iframe.frameBorder = '0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:none;';
+        thumbnail.innerHTML = '';
+        thumbnail.appendChild(iframe);
+        thumbnail.style.cursor = 'default';
+        thumbnail.onclick = null;
+    }
+
+    /* ── Mobile menu toggle ── */
+    const hamburger  = document.getElementById('hamburger');
+    const navLinks   = document.getElementById('navLinks');
+    const backdrop   = document.getElementById('navBackdrop');
+
+    function openMenu() {
+        hamburger.classList.add('active');
+        navLinks.classList.add('active');
+        backdrop.classList.add('active');
+        hamburger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+        backdrop.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+        hamburger.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
+    });
+
+    backdrop.addEventListener('click', closeMenu);
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    /* ── Smooth anchor scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    /* ── Navbar scroll style (single listener) ── */
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth > 768) {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }, { passive: true });
+
+    /* ── Card entrance animations ── */
+    const animObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.video-card, .short-card, .contact-item').forEach(el => animObserver.observe(el));
+
+    /* ── Active nav link on scroll ── */
+    const sections   = document.querySelectorAll('section[id], footer[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navAnchors.forEach(a => a.classList.remove('active'));
+                const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+                if (active) active.classList.add('active');
+            }
+        });
+    }, { threshold: 0.4 });
+
+    sections.forEach(sec => navObserver.observe(sec));
+</script>
+</body>
+</html>
